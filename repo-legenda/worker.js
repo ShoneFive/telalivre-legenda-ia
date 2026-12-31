@@ -5,11 +5,11 @@
 
 const MANIFEST = {
   id: "br.telalivre.legenda-ia",
-  version: "1.6.1",
+  version: "1.7.0",
   name: "TelaLivre: Legenda IA PT-BR",
   description:
     "Traduz legendas em ingles para portugues do Brasil, mantendo o timing sincronizado.",
-  resources: ["subtitle"],
+  resources: ["subtitles"],
   types: ["movie", "series"],
   idPrefixes: ["tt", "tmdb:", "demo-"],
   behaviorHints: { configurable: false, configurationRequired: false },
@@ -310,7 +310,7 @@ export async function handle(request, env = {}, fetchFn = fetch) {
   }
 
   // /subtitle/{tipo}/{id}.json?src=<url da legenda em ingles>
-  const m = p.match(/^\/subtitle\/([a-z]+)\/([^/]+)\.json$/);
+  const m = p.match(/^\/subtitles?\/([a-z]+)\/([^/]+)\/?.*\.json$/);
   if (m) debugState.ultimoPedido = p;
   if (m) {
     const id = decodeURIComponent(m[2]);
