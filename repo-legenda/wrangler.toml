@@ -1,3 +1,6 @@
 name = "telalivre-legenda-ia"
 main = "worker.js"
 compatibility_date = "2026-12-31"
+
+# Nao apagar variaveis/segredos cadastrados no painel a cada publicacao
+keep_vars = true
