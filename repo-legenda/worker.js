@@ -5,10 +5,11 @@
 
 const MANIFEST = {
   id: "br.telalivre.legenda-ia",
-  version: "1.7.0",
+  version: "1.7.1",
   name: "TelaLivre: Legenda IA PT-BR",
   description:
     "Traduz legendas em ingles para portugues do Brasil, mantendo o timing sincronizado.",
+  catalogs: [],
   resources: ["subtitles"],
   types: ["movie", "series"],
   idPrefixes: ["tt", "tmdb:", "demo-"],
