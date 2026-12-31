@@ -5,7 +5,7 @@
 
 const MANIFEST = {
   id: "br.telalivre.legenda-ia",
-  version: "1.7.1",
+  version: "1.7.2",
   name: "TelaLivre: Legenda IA PT-BR",
   description:
     "Traduz legendas em ingles para portugues do Brasil, mantendo o timing sincronizado.",
@@ -183,7 +183,9 @@ export async function fetchFromSubDL(env, type, id, fetchFn = fetch) {
   try {
     const search = await fetchFn(`https://api.subdl.com/api/v1/subtitles?${params}`);
     const found = await search.json();
-    const subs = (found && found.subtitles) || [];
+    const subs = ((found && found.subtitles) || [])
+      .filter((s) => !s.hi && !s.hearing_impaired)
+      .sort((a, b) => (b.download_count || b.downloads || 0) - (a.download_count || a.downloads || 0));
     debugState.subdl = subs.length ? `achou:${subs.length}` : `vazio:${search.status}`;
     for (const sub of subs.slice(0, 3)) {
       if (!sub.url) continue;
