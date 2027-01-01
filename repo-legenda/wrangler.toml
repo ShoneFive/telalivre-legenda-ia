@@ -4,3 +4,7 @@ compatibility_date = "2026-12-31"
 
 # Nao apagar variaveis/segredos cadastrados no painel a cada publicacao
 keep_vars = true
+
+[[kv_namespaces]]
+binding = "LEGENDAS"
+id = "96970cc071534c0db35ef21be8be0a3b"
