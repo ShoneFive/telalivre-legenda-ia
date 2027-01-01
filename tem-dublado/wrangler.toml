@@ -1,0 +1,4 @@
+name = "telalivre-tem-dublado"
+main = "worker.js"
+compatibility_date = "2026-12-31"
+keep_vars = true
